@@ -12,7 +12,7 @@ int main() {
             cam.rotation = 0.0f;
             cam.zoom = 1.00f;
 
-    Texture2D tree = LoadTexture("/Users/imnotfunny/Downloads/tree.png");
+    Texture2D tree = LoadTexture("assets/tree.png");
 
     while (!WindowShouldClose()) { //main game loop :D WSC is a really useful bool wow
         //basic character movement! had to take a gander at the website for the correct syntax 
