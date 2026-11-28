@@ -12,6 +12,8 @@ int main() {
             cam.rotation = 0.0f;
             cam.zoom = 1.00f;
 
+    Texture2D tree = LoadTexture("/Users/imnotfunny/Downloads/tree.png");
+
     while (!WindowShouldClose()) { //main game loop :D WSC is a really useful bool wow
         //basic character movement! had to take a gander at the website for the correct syntax 
         if (IsKeyDown(KEY_W)) verynPos.y -= 2.5f; //up
@@ -26,12 +28,12 @@ int main() {
 
             BeginMode2D(cam);
                 DrawCircleV(verynPos, 8, WHITE); //keeps the drawing dynamic with Veryn's current position
-                Texture2D tree = LoadTexture("/Users/imnotfunny/Downloads/tree.png");
                 DrawTexture(tree, 200, 200, WHITE); //reference object
             EndMode2D();
         EndDrawing();
     }
 
+    UnloadTexture(tree);
     CloseWindow();
     return 0;
 }
