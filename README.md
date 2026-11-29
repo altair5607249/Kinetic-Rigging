@@ -19,6 +19,7 @@ Though they are completely different concepts, I've seen them used in harmony se
 - App References
   - [Coddy.tech](https://coddy.tech/journeys/cpp/fundamentals) by [Nethanel Bar](https://www.linkedin.com/in/nethanelbar/), [Kevin Spektor](https://www.linkedin.com/in/kevin-spektor-4b2089137/), and [Barak Glanz](https://www.linkedin.com/in/barak-glanz/)
   - [LeetCode](https://leetcode.com/problemset/) by [Winston Tang](https://winterdrive.github.io/)
+  - [Tiled](https://www.mapeditor.org/) by [Thorbjørn Lindeijer](https://github.com/bjorn?tab=overview&from=2026-11-01&to=2026-11-29)
 - Website References
   - [Codeforces](https://codeforces.com/problemset) by [Mikhail Mirzayanov](https://codeforces.com/about)
   - [LearnCpp](https://learncpp.com/) by [Alex Pomeranz](https://www.linkedin.com/in/alexpomeranz/)
