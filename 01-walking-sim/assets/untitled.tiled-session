@@ -1,0 +1,33 @@
+{
+    "activeFile": "map-bg.tmx",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "fileStates": {
+        "Water+.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 3.06
+        },
+        "map-bg.tmx": {
+            "scale": 0.5192,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 124.22958397534666,
+                "y": 201.27118644067798
+            }
+        }
+    },
+    "last.imagePath": "/Users/imnotfunny/Downloads",
+    "map.fixedSize": false,
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+        "map-bg.tmx",
+        "Water+.tsx"
+    ],
+    "project": "untitled.tiled-project",
+    "recentFiles": [
+        "Water+.tsx",
+        "map-bg.tmx"
+    ],
+    "tileset.lastUsedFormat": "tsx"
+}
