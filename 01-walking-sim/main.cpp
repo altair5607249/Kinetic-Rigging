@@ -7,7 +7,13 @@ int main() {
     InitAudioDevice();
     SetTargetFPS(60); //higher fps helps prevent the music from buzzing since the audio backend works at a high frequency
 
+    Texture2D veryn = LoadTexture(ASSETS_PATH "veryn-spirit-v2.png");
     Vector2 verynPos = {200.00f, 200.00f};
+    Rectangle frameRec = {0.0f, 0.0f, (float)veryn.width/8, (float)veryn.height}; //eight frames
+    int currentFrame = 0;
+    int framesCounter = 0;
+    int framesSpeed = 4;
+
     Camera2D cam = {0};
             cam.target = verynPos; //keeps Veryn at the center of the screen
             cam.offset = {200.00f, 200.00f};
@@ -17,9 +23,9 @@ int main() {
     Texture2D tree = LoadTexture(ASSETS_PATH "tree.png");
     Rectangle treeBase = {
         440.0f + (tree.width / 2.0f) - 8.0f,
-        300.0f + tree.height - 24.0f,
+        300.0f + tree.height - 22.0f,
         16.0f,
-        16.0f
+        24.0f
     }; //just a note for me to remember: x, y, width, height
     tmx_map* water = LoadTMX(ASSETS_PATH "map-bg.tmx");
 
@@ -33,6 +39,16 @@ int main() {
     while (!WindowShouldClose()) { //main game loop :D WSC is a really useful bool wow
         Vector2 prevPos = verynPos; //stores Veryn's previous position
         UpdateMusicStream(waves);
+
+        framesCounter++;
+        if (framesCounter >= (GetFPS()/framesSpeed)) {
+            framesCounter = 0;
+            currentFrame++;
+
+            if (currentFrame > 7) currentFrame = 0; //cycles back to frame 0 of Veryn's animation
+
+            frameRec.x = (float)currentFrame*(float)veryn.width/8;
+        }
 
         //basic character movement + collisions! had to take a gander at the website for the correct syntax 
         //horizontal
@@ -53,7 +69,11 @@ int main() {
             ClearBackground(BLACK);
             BeginMode2D(cam);
                 DrawTMX(water, 0, 0, WHITE, 1.0f);
-                DrawCircleV(verynPos, 8.0f, WHITE); //keeps the drawing dynamic with Veryn's current position
+                Vector2 drawPos = {
+                    verynPos.x - (frameRec.width/2.0f), 
+                    verynPos.y - (frameRec.height/2.0f)
+                };
+                DrawTextureRec(veryn, frameRec, drawPos, WHITE); //keeps the drawing dynamic with Veryn's position
                 DrawTexture(tree, 440, 300, WHITE); //reference object
             EndMode2D();
         EndDrawing();
@@ -61,6 +81,7 @@ int main() {
     
     UnloadMusicStream(waves);
     UnloadTMX(water);
+    UnloadTexture(veryn);
     UnloadTexture(tree);
 
     CloseAudioDevice();
