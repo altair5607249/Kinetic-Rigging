@@ -1,8 +1,3 @@
-# Veryn's Headspace — Pre-Alpha Build
-These screen recordings show the first tidbits of the development process, aka what I was able to make in about an hour! :D
-
-This cute lil' project won't really have its own repo unless it somehow scales up, so documentation on this will be much more succinct.
-
 ## Fixing Sprite Sizes
 https://github.com/user-attachments/assets/ae1cec79-b2de-45b5-805c-a9a0683ed6fe
 <p align="center">
