@@ -36,6 +36,8 @@ int main() {
     float volume = 0.8f;
     SetMusicVolume(waves, volume);
 
+    Vector2 legs = {0.0f, 0.0f}; //as in right triangle legs
+
     while (!WindowShouldClose()) { //main game loop :D WSC is a really useful bool wow
         Vector2 prevPos = verynPos; //stores Veryn's previous position
         UpdateMusicStream(waves);
@@ -51,14 +53,31 @@ int main() {
         }
 
         //basic character movement + collisions! had to take a gander at the website for the correct syntax 
-        //horizontal
-        if (IsKeyDown(KEY_A)) verynPos.x -= 1.5f; //left
-        if (IsKeyDown(KEY_D)) verynPos.x += 1.5f; //right
-        if (CheckCollisionCircleRec(verynPos, 8.0f, treeBase)) verynPos.x = prevPos.x;
+        //horizontal movement
+        if (IsKeyDown(KEY_A)) { 
+            legs.x -= 1.5f; //left
+        }
+        if (IsKeyDown(KEY_D)) {
+            legs.x += 1.5f; //right
+        }
         //vertical
-        if (IsKeyDown(KEY_W)) verynPos.y -= 1.5f; //up
-        if (IsKeyDown(KEY_S)) verynPos.y += 1.5f; //down
+        if (IsKeyDown(KEY_W)) {
+            legs.y -= 1.5f; //up
+        }
+        if (IsKeyDown(KEY_S)) {
+            legs.y += 1.5f; //down
+        }
+        //diagonal movement
+        if (abs(legs.x) > 0.0f) {
+            verynPos.x += 2.5*(legs.x / abs(legs.x)) / hypot(legs.x, legs.y); //general-purpose equation
+        }
+        if (CheckCollisionCircleRec(verynPos, 8.0f, treeBase)) verynPos.x = prevPos.x;
+        if (abs(legs.y) > 0.0f) {
+            verynPos.y += 2.5*(legs.y / abs(legs.y)) / hypot(legs.x, legs.y); //general-purpose equation
+        }
         if (CheckCollisionCircleRec(verynPos, 8.0f, treeBase)) verynPos.y = prevPos.y;
+
+        legs = {0.0f, 0.0f}; //resets the legs for the next frame of calculations
 
         cam.target = verynPos; //keeps Veryn at the center of the camera
 
